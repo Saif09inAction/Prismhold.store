@@ -1,0 +1,45 @@
+pipeline {
+    agent any
+
+    environment {
+        BASE_URL = credentials('PRISMHOLD_STAGING_BASE_URL')
+    }
+
+    stages {
+        stage('Checkout') {
+            steps {
+                checkout scm
+            }
+        }
+
+        stage('Selenium - TestNG') {
+            steps {
+                dir('stqa/selenium') {
+                    sh 'mvn -B clean test -DbaseUrl="$BASE_URL"'
+                }
+            }
+        }
+
+        stage('Cypress - E2E') {
+            steps {
+                dir('stqa/cypress') {
+                    sh 'npm ci'
+                    sh 'npx cypress run'
+                }
+            }
+        }
+    }
+
+    post {
+        always {
+            archiveArtifacts artifacts: 'stqa/selenium/target/**,stqa/cypress/cypress/screenshots/**,stqa/cypress/cypress/videos/**', allowEmptyArchive: true
+            junit testResults: 'stqa/selenium/target/surefire-reports/*.xml', allowEmptyResults: true
+        }
+        success {
+            echo 'PRISM HOLD automated test stages completed.'
+        }
+        failure {
+            echo 'A test stage failed. Review archived logs and evidence.'
+        }
+    }
+}
