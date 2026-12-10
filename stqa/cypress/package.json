@@ -1,0 +1,11 @@
+{
+  "name": "prismhold-stqa-cypress",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test:e2e": "cypress run"
+  },
+  "devDependencies": {
+    "cypress": "^13.17.0"
+  }
+}

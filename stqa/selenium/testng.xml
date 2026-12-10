@@ -1,0 +1,8 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Prismhold STQA Suite" verbose="1">
+    <test name="Storefront Smoke Tests">
+        <classes>
+            <class name="store.prismhold.tests.StorefrontSmokeTest"/>
+        </classes>
+    </test>
+</suite>
